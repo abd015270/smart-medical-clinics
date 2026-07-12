@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Smart Medical Clinics — Use Case Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f8fafc; }
+  .page { padding: 32px; max-width: 1300px; margin: 0 auto; }
+  h1 { text-align: center; color: #1e3a8a; font-size: 26px; margin-bottom: 4px; }
+  .subtitle { text-align: center; color: #64748b; font-size: 13px; margin-bottom: 36px; }
+  .system-box { border: 3px dashed #2563eb; border-radius: 24px; padding: 28px; background: white; box-shadow: 0 8px 32px rgba(37,99,235,0.08); }
+  .system-title { text-align: center; font-weight: 800; font-size: 18px; color: #1e3a8a; margin-bottom: 28px; letter-spacing: 1px; }
+  .roles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .role-block { background: #f8fafc; border-radius: 18px; border: 2px solid #e2e8f0; overflow: hidden; }
+  .role-header { padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+  .role-icon { font-size: 26px; }
+  .role-title { font-weight: 800; font-size: 15px; }
+  .role-subtitle { font-size: 11px; opacity: 0.8; margin-top: 1px; }
+  .use-cases { padding: 12px; }
+  .uc { display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px; margin-bottom: 6px; background: white; border-radius: 10px; border: 1.5px solid #e2e8f0; font-size: 12.5px; color: #374151; font-weight: 500; transition: box-shadow 0.15s; }
+  .uc:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .uc-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .uc-group { font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; padding: 8px 10px 4px; }
+  .shared-section { margin-top: 24px; }
+  .shared-section h3 { text-align: center; color: #374151; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .shared-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  .shared-uc { background: #f0f4ff; border: 1.5px solid #c7d2fe; border-radius: 10px; padding: 8px 12px; font-size: 12px; color: #3730a3; font-weight: 600; text-align: center; }
+  .actor-legend { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 24px; }
+  .actor-item { display: flex; align-items: center; gap: 8px; background: white; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 6px 14px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>🏥 Smart Medical Clinics System</h1>
+  <p class="subtitle">Use Case Diagram — All Actors & System Interactions</p>
+
+  <div class="actor-legend">
+    <div class="actor-item">👤 <strong>Patient</strong> — Primary user</div>
+    <div class="actor-item">👨‍⚕️ <strong>Doctor</strong> — Medical professional</div>
+    <div class="actor-item">🏥 <strong>Clinic Manager</strong> — Clinic admin</div>
+    <div class="actor-item">🔧 <strong>System Admin</strong> — Super admin</div>
+    <div class="actor-item">🤖 <strong>AI System</strong> — OpenAI integration</div>
+    <div class="actor-item">💳 <strong>Payment Gateway</strong> — Stripe</div>
+    <div class="actor-item">📧 <strong>Email Service</strong> — Nodemailer</div>
+  </div>
+
+  <div class="system-box">
+    <div class="system-title">〖 SMART MEDICAL CLINICS SYSTEM 〗</div>
+    <div class="roles-grid">
+
+      <!-- Patient -->
+      <div class="role-block">
+        <div class="role-header" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">
+          <span class="role-icon">👤</span>
+          <div>
+            <div class="role-title" style="color:#1e40af">Patient</div>
+            <div class="role-subtitle" style="color:#3b82f6">Primary Actor</div>
+          </div>
+        </div>
+        <div class="use-cases">
+          <div class="uc-group">Authentication</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Register Account (Full Form)</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Login with Email & Password</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Verify Email Address</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Forgot / Reset Password</div>
+          <div class="uc-group">Clinics & Doctors</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Browse All Clinics</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Search by Category / Specialty</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Search by Location / City</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>View Clinic Details & Map</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Browse Doctors by Specialty</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>View Doctor Profile & Reviews</div>
+          <div class="uc-group">Appointments</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Book Appointment (Date + Slot)</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>View Available Time Slots</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Cancel Appointment</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>View Appointment History</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Receive Appointment Number</div>
+          <div class="uc-group">Emergency</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Request Emergency Care</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Receive Emergency Number (ER-XXXXX)</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View Emergency History</div>
+          <div class="uc-group">Payment & AI</div>
+          <div class="uc"><span class="uc-dot" style="background:#10b981"></span>Pay Online (Credit Card)</div>
+          <div class="uc"><span class="uc-dot" style="background:#10b981"></span>View Payment History</div>
+          <div class="uc"><span class="uc-dot" style="background:#10b981"></span>Download Invoice</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Analyze Symptoms with AI</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Chat with AI Assistant</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Get Specialty Recommendation</div>
+          <div class="uc-group">Profile</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Edit Personal Profile</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Change Password</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Receive Notifications</div>
+          <div class="uc"><span class="uc-dot" style="background:#3b82f6"></span>Write Review for Doctor</div>
+        </div>
+      </div>
+
+      <!-- Doctor -->
+      <div class="role-block">
+        <div class="role-header" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">
+          <span class="role-icon">👨‍⚕️</span>
+          <div>
+            <div class="role-title" style="color:#6d28d9">Doctor</div>
+            <div class="role-subtitle" style="color:#8b5cf6">Medical Professional</div>
+          </div>
+        </div>
+        <div class="use-cases">
+          <div class="uc-group">Authentication</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Login to Doctor Portal</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Reset Password</div>
+          <div class="uc-group">Dashboard</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>View Personal Dashboard</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>View Today's Schedule</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>View Patient Count & Stats</div>
+          <div class="uc-group">Appointments</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>View All Appointments</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Approve Appointment</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Reject Appointment</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Mark Appointment Completed</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Filter by Status / Date</div>
+          <div class="uc-group">Medical Records</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Add Medical Notes</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Write Diagnosis</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Write Prescription</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>View Patient History</div>
+          <div class="uc-group">Profile</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Edit Professional Profile</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Set Working Hours</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Update Consultation Fee</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Update Appointment Duration</div>
+          <div class="uc"><span class="uc-dot" style="background:#8b5cf6"></span>Receive Notifications</div>
+        </div>
+      </div>
+
+      <!-- Clinic Manager -->
+      <div class="role-block">
+        <div class="role-header" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4)">
+          <span class="role-icon">🏥</span>
+          <div>
+            <div class="role-title" style="color:#0f766e">Clinic Manager</div>
+            <div class="role-subtitle" style="color:#14b8a6">Clinic Admin</div>
+          </div>
+        </div>
+        <div class="use-cases">
+          <div class="uc-group">Authentication</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Login to Manager Portal</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Reset Password</div>
+          <div class="uc-group">Dashboard</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>View Clinic Dashboard</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>View Today's Appointments</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>View Revenue Statistics</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>View Completed Visits</div>
+          <div class="uc-group">Appointments</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>View All Clinic Appointments</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Approve Appointment</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Reject Appointment</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Filter by Status / Date</div>
+          <div class="uc-group">Emergency</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View Emergency Requests</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Acknowledge Emergency</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Mark In Progress</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Resolve Emergency</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Receive Real-Time Alerts</div>
+          <div class="uc-group">Clinic Settings</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Edit Clinic Name & Description</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Update Working Hours</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Update Contact Info</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Toggle Emergency Available</div>
+          <div class="uc"><span class="uc-dot" style="background:#14b8a6"></span>Receive Notifications</div>
+        </div>
+      </div>
+
+      <!-- System Admin -->
+      <div class="role-block">
+        <div class="role-header" style="background:linear-gradient(135deg,#fee2e2,#fecaca)">
+          <span class="role-icon">🔧</span>
+          <div>
+            <div class="role-title" style="color:#b91c1c">System Admin</div>
+            <div class="role-subtitle" style="color:#ef4444">Super Admin</div>
+          </div>
+        </div>
+        <div class="use-cases">
+          <div class="uc-group">Statistics</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View Full System Dashboard</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View Revenue Charts</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View Specialty Statistics</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View Most Active Clinics</div>
+          <div class="uc-group">User Management</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View All Users</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Search & Filter Users</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Activate User Account</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Deactivate User Account</div>
+          <div class="uc-group">Doctors</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Create Doctor Account</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Assign Doctor to Clinic</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View All Doctors</div>
+          <div class="uc-group">Clinics</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View All Clinics</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Delete Clinic</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Verify Clinic</div>
+          <div class="uc-group">Categories</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Create New Category</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Edit Category Name/Color</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Deactivate Category</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>View All Appointments</div>
+          <div class="uc"><span class="uc-dot" style="background:#ef4444"></span>Full System Control</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared / System Use Cases -->
+    <div class="shared-section">
+      <h3>🔗 System / Automated Use Cases (No direct actor)</h3>
+      <div class="shared-grid">
+        <div class="shared-uc">📧 Send Confirmation Email</div>
+        <div class="shared-uc">📧 Send Reminder Email</div>
+        <div class="shared-uc">📧 Send Emergency Alert Email</div>
+        <div class="shared-uc">🔔 Push Real-Time Notification</div>
+        <div class="shared-uc">🔌 Socket.io Live Updates</div>
+        <div class="shared-uc">🤖 AI Symptom Analysis</div>
+        <div class="shared-uc">🤖 AI Chat Response</div>
+        <div class="shared-uc">💳 Process Stripe Payment</div>
+        <div class="shared-uc">🗺 Show Google Maps Location</div>
+        <div class="shared-uc">🔐 JWT Token Validation</div>
+        <div class="shared-uc">📋 Generate AP-XXXXX Number</div>
+        <div class="shared-uc">🚨 Generate ER-XXXXX Number</div>
+        <div class="shared-uc">🧾 Generate Invoice</div>
+        <div class="shared-uc">📐 Check Time Slot Availability</div>
+        <div class="shared-uc">🌐 Geospatial Clinic Search</div>
+        <div class="shared-uc">⭐ Auto-Update Doctor Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:#94a3b8;font-size:12px;margin-top:24px;padding-bottom:20px;">
+    Smart Medical Clinics System — Use Case Diagram | Graduation Project 2024
+  </p>
+</div>
+</body>
+</html>

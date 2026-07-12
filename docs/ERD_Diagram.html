@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Smart Medical Clinics — ERD Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f4ff; min-height: 100vh; }
+  .page { padding: 32px; max-width: 1400px; margin: 0 auto; }
+  h1 { text-align: center; color: #1e3a8a; font-size: 28px; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #64748b; font-size: 14px; margin-bottom: 40px; }
+  .erd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .entity { background: white; border-radius: 16px; box-shadow: 0 4px 24px rgba(37,99,235,0.10); overflow: hidden; border: 2px solid #e0e7ff; }
+  .entity-header { padding: 14px 18px; color: white; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+  .entity-header .badge { font-size: 11px; background: rgba(255,255,255,0.25); padding: 2px 8px; border-radius: 20px; font-weight: 600; margin-left: auto; }
+  .entity-body { padding: 0; }
+  .field { display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #374151; }
+  .field:last-child { border-bottom: none; }
+  .field-icon { font-size: 11px; width: 52px; flex-shrink: 0; }
+  .pk { background: #fef3c7; color: #92400e; border-radius: 4px; padding: 1px 6px; font-weight: 700; font-size: 10px; }
+  .fk { background: #dbeafe; color: #1e40af; border-radius: 4px; padding: 1px 6px; font-weight: 700; font-size: 10px; }
+  .field-name { flex: 1; font-weight: 500; }
+  .field-type { color: #9ca3af; font-size: 11px; }
+  .rel-section { margin-top: 32px; }
+  .rel-section h2 { color: #1e3a8a; font-size: 18px; margin-bottom: 16px; text-align: center; }
+  .rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .rel-card { background: white; border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 12px; }
+  .rel-entities { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rel-from { background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+  .rel-to { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+  .rel-arrow { color: #6366f1; font-size: 16px; font-weight: 700; }
+  .rel-type { color: #64748b; font-size: 11px; margin-top: 4px; }
+  .legend { display: flex; gap: 20px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #374151; }
+  .legend-box { width: 28px; height: 16px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>🏥 Smart Medical Clinics System</h1>
+  <p class="subtitle">Entity Relationship Diagram (ERD) — MongoDB Collections</p>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-box" style="background:#fef3c7;border:1px solid #d97706"></div> PK — Primary Key</div>
+    <div class="legend-item"><div class="legend-box" style="background:#dbeafe;border:1px solid #2563eb"></div> FK — Foreign Key (ref)</div>
+    <div class="legend-item"><div class="legend-box" style="background:#e0e7ff;border:1px solid #4f46e5"></div> Array / Embedded</div>
+  </div>
+
+  <div class="erd-grid">
+    <!-- Users -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)">👤 Users <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">firstName</span><span class="field-type">String *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">lastName</span><span class="field-type">String *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">nationalId</span><span class="field-type">String unique</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">email</span><span class="field-type">String unique *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">phone</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">dateOfBirth</span><span class="field-type">Date</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">password</span><span class="field-type">String (hashed)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">role</span><span class="field-type">Enum: patient/doctor/clinic_manager/admin</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">avatar</span><span class="field-type">String (URL)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">isEmailVerified</span><span class="field-type">Boolean</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">isActive</span><span class="field-type">Boolean</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">resetPasswordToken</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">emailVerificationToken</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">lastLogin</span><span class="field-type">Date</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">createdAt / updatedAt</span><span class="field-type">Date</span></div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#0891b2,#06b6d4)">🏷 Categories <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">name</span><span class="field-type">String unique *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">nameAr</span><span class="field-type">String (Arabic)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">description</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">icon</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">color</span><span class="field-type">String (hex)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">isActive</span><span class="field-type">Boolean</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">createdBy</span><span class="field-type">→ Users</span></div>
+      </div>
+    </div>
+
+    <!-- Clinics -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#0d9488,#14b8a6)">🏥 Clinics <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">name</span><span class="field-type">String *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">description</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">image</span><span class="field-type">String (URL)</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">manager</span><span class="field-type">→ Users *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">categories[]</span><span class="field-type">→ Categories[]</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">doctors[]</span><span class="field-type">→ Doctors[]</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">location.address</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">location.city</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">location.coordinates</span><span class="field-type">GeoJSON Point</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">workingHours[]</span><span class="field-type">Embedded Array</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">phone / email</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">rating / reviewCount</span><span class="field-type">Number</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">isActive / isVerified</span><span class="field-type">Boolean</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">emergencyAvailable</span><span class="field-type">Boolean</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">totalRevenue</span><span class="field-type">Number</span></div>
+      </div>
+    </div>
+
+    <!-- Doctors -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)">👨‍⚕️ Doctors <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">user</span><span class="field-type">→ Users (unique) *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">specialty</span><span class="field-type">→ Categories *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">clinic</span><span class="field-type">→ Clinics</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">bio</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">experience</span><span class="field-type">Number (years)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">qualifications[]</span><span class="field-type">Embedded Array</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">workingHours[]</span><span class="field-type">Embedded Array</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">appointmentDuration</span><span class="field-type">Number (min)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">consultationFee</span><span class="field-type">Number</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">rating / reviewCount</span><span class="field-type">Number</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">isAvailable / isVerified</span><span class="field-type">Boolean</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">totalAppointments</span><span class="field-type">Number</span></div>
+      </div>
+    </div>
+
+    <!-- Appointments -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#ea580c,#f97316)">📅 Appointments <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">appointmentNumber</span><span class="field-type">String (AP-XXXXX)</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">patient</span><span class="field-type">→ Users *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">doctor</span><span class="field-type">→ Doctors *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">clinic</span><span class="field-type">→ Clinics *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">category</span><span class="field-type">→ Categories</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">date</span><span class="field-type">Date *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">timeSlot.startTime</span><span class="field-type">String *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">timeSlot.endTime</span><span class="field-type">String *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">status</span><span class="field-type">Enum: pending/confirmed/completed/cancelled/rejected</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">type</span><span class="field-type">Enum: regular/follow_up/emergency</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">symptoms</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">medicalNotes</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">diagnosis / prescription</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">payment</span><span class="field-type">→ Payments</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">isPaid / paymentAmount</span><span class="field-type">Boolean / Number</span></div>
+      </div>
+    </div>
+
+    <!-- EmergencyRequests -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#b91c1c,#ef4444)">🚨 EmergencyRequests <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">emergencyNumber</span><span class="field-type">String (ER-XXXXX)</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">patient</span><span class="field-type">→ Users *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">clinic</span><span class="field-type">→ Clinics *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">description</span><span class="field-type">String *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">symptoms[]</span><span class="field-type">String Array</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">status</span><span class="field-type">Enum: pending/acknowledged/in_progress/resolved</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">severity</span><span class="field-type">Enum: low/medium/high/critical</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">assignedDoctor</span><span class="field-type">→ Doctors</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">responseTime / resolvedAt</span><span class="field-type">Date</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">patientLocation</span><span class="field-type">Embedded</span></div>
+      </div>
+    </div>
+
+    <!-- Payments -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#15803d,#22c55e)">💳 Payments <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">invoiceNumber</span><span class="field-type">String unique</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">patient</span><span class="field-type">→ Users *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">appointment</span><span class="field-type">→ Appointments</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">clinic</span><span class="field-type">→ Clinics</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">amount</span><span class="field-type">Number *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">currency</span><span class="field-type">String (usd)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">status</span><span class="field-type">Enum: pending/succeeded/failed/refunded</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">method</span><span class="field-type">Enum: credit_card/debit_card/cash</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">stripePaymentIntentId</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">description</span><span class="field-type">String</span></div>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#0369a1,#0ea5e9)">🔔 Notifications <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">recipient</span><span class="field-type">→ Users *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">title</span><span class="field-type">String *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">message</span><span class="field-type">String *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">type</span><span class="field-type">Enum (10 types)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">isRead</span><span class="field-type">Boolean</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">data</span><span class="field-type">Mixed (JSON)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">readAt</span><span class="field-type">Date</span></div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="entity">
+      <div class="entity-header" style="background:linear-gradient(135deg,#b45309,#f59e0b)">⭐ Reviews <span class="badge">COLLECTION</span></div>
+      <div class="entity-body">
+        <div class="field"><span class="field-icon"><span class="pk">PK</span></span><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">patient</span><span class="field-type">→ Users *</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">doctor</span><span class="field-type">→ Doctors</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">clinic</span><span class="field-type">→ Clinics</span></div>
+        <div class="field"><span class="field-icon"><span class="fk">FK</span></span><span class="field-name">appointment</span><span class="field-type">→ Appointments (unique)</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">rating</span><span class="field-type">Number (1-5) *</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">comment</span><span class="field-type">String</span></div>
+        <div class="field"><span class="field-icon"></span><span class="field-name">isVerified / isVisible</span><span class="field-type">Boolean</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Relationships -->
+  <div class="rel-section">
+    <h2>📐 Relationships Summary</h2>
+    <div class="rel-grid">
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Users</span>
+            <span class="rel-arrow">1 ──→ 1</span>
+            <span class="rel-to">Doctors</span>
+          </div>
+          <div class="rel-type">One User → One Doctor profile (role: doctor)</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Users</span>
+            <span class="rel-arrow">1 ──→ N</span>
+            <span class="rel-to">Clinics</span>
+          </div>
+          <div class="rel-type">One Manager → Many Clinics</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Clinics</span>
+            <span class="rel-arrow">N ──→ N</span>
+            <span class="rel-to">Categories</span>
+          </div>
+          <div class="rel-type">Clinic can have multiple specialties</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Clinics</span>
+            <span class="rel-arrow">1 ──→ N</span>
+            <span class="rel-to">Doctors</span>
+          </div>
+          <div class="rel-type">One Clinic → Many Doctors</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Patient</span>
+            <span class="rel-arrow">1 ──→ N</span>
+            <span class="rel-to">Appointments</span>
+          </div>
+          <div class="rel-type">One Patient → Many Appointments</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Appointment</span>
+            <span class="rel-arrow">1 ──→ 1</span>
+            <span class="rel-to">Payment</span>
+          </div>
+          <div class="rel-type">Each appointment has one payment record</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Patient</span>
+            <span class="rel-arrow">1 ──→ N</span>
+            <span class="rel-to">EmergencyRequests</span>
+          </div>
+          <div class="rel-type">Patient can create multiple emergency requests</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Appointment</span>
+            <span class="rel-arrow">1 ──→ 1</span>
+            <span class="rel-to">Review</span>
+          </div>
+          <div class="rel-type">Each appointment can have one review</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <div>
+          <div class="rel-entities">
+            <span class="rel-from">Users</span>
+            <span class="rel-arrow">1 ──→ N</span>
+            <span class="rel-to">Notifications</span>
+          </div>
+          <div class="rel-type">Each user receives many notifications</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:#94a3b8;font-size:12px;margin-top:32px;">
+    Smart Medical Clinics System — ERD Diagram | Graduation Project 2024
+  </p>
+</div>
+</body>
+</html>
